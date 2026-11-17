@@ -7,18 +7,18 @@ public class Department implements Serializable {
 
     private String departmentId;
     private String name;
-    private DepartmentType departmentType;
+    
 
-    public Department(String departmentId, String name, DepartmentType departmentType) {
+    public Department(String departmentId, String name) {
         this.departmentId = validateId(departmentId);
         this.name = validateName(name);
-        this.departmentType = validateType(departmentType);
+        
     }
 
     // Setters-----------------------------------
     public void setDepartmentId(String departmentId) { this.departmentId = validateId(departmentId); }
     public void setName(String name) { this.name = validateName(name); }
-    public void setDepartmentType(DepartmentType departmentType) { this.departmentType = validateType(departmentType); }
+   
 
     // Validation Helpers-------------------------
     private String validateId(String id) {
@@ -35,22 +35,17 @@ public class Department implements Serializable {
         return name.trim();
     }
 
-    private DepartmentType validateType(DepartmentType type) {
-        if (type == null) {
-            throw new IllegalArgumentException("Department type is required.");
-        }
-        return type;
-    }
+
 
     // Getters-------------------------------------
     public String getDepartmentId() { return departmentId; }
     public String getName() { return name; }
-    public DepartmentType getDepartmentType() { return departmentType; }
+   
 
     //methodes-------------------------------------
     
     @Override
     public String toString() {
-        return name + " (" + departmentType + ")";
+        return name + " (" + name + ")";
     }
 }
