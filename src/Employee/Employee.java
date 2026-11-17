@@ -4,14 +4,14 @@ import java.io.Serializable;
 public abstract class Employee implements Serializable{
     private static final long serialVersionUID = 1L;
     
-    private String id;
+    private int id;
     private String fullname;
     private String department;
     private int age;
     private String position;
     private EmployeeType employeeType;
 
-    public Employee(String id, String fullname, String department, int age, String position, EmployeeType employeeType) {
+    public Employee(int id, String fullname, String department, int age, String position, EmployeeType employeeType) {
         this.id = validateId(id);
         this.fullname = validateFullname(fullname);
         this.department = validateDepartment(department);
@@ -21,7 +21,7 @@ public abstract class Employee implements Serializable{
     }
 
     // Setters ----------------------------------------
-    public void setId(String id) {
+    public void setId(int id) {
         this.id = validateId(id);
     }
 
@@ -46,11 +46,11 @@ public abstract class Employee implements Serializable{
     }
 
     // Private Validation -----------------------------------
-    private String validateId(String id) {
-        if (id == null || id.trim().isEmpty()) {
+    private int validateId(int id) {
+        if (id < 0) {
             throw new IllegalArgumentException("ID is required.");
         }
-        return id.trim();
+        return id;
     }
 
     private String validateFullname(String fullname) {
@@ -89,7 +89,7 @@ public abstract class Employee implements Serializable{
     }
 
     // Getters ----------------------------------------
-    public String getId() {
+    public int getId() {
         return id;
     }
 

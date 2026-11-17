@@ -7,7 +7,7 @@ public class FullTimeEmployye extends Employee {
     private double basicSalary;
     private double bonus;
 
-    public FullTimeEmployye(double basicSalary, double bonus, String id, String fullname, String department, int age, String position, EmployeeType employeeType) {
+    public FullTimeEmployye(double basicSalary, double bonus, int id, String fullname, String department, int age, String position, EmployeeType employeeType) {
         super(id, fullname, department, age, position, employeeType.FULL_TIME);
         this.basicSalary = validateBasicSalary(basicSalary);
         this.bonus = validateBonus(bonus);
