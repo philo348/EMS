@@ -1,11 +1,12 @@
 package Employee;
+import java.io.Serializable;
 
-public abstract class Employee {
+public abstract class Employee implements Serializable{
     private static final long serialVersionUID = 1L;
     
     private String id;
     private String fullname;
-    private String department; // Renamed to follow Java camelCase conventions
+    private String department;
     private int age;
     private String position;
     private EmployeeType employeeType;
