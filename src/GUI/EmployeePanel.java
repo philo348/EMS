@@ -89,8 +89,7 @@ public class EmployeePanel extends JPanel {
         updateButton.addActionListener(e -> handleUpdateSelected());
         deleteButton.addActionListener(e -> handleDeleteSelected());
 
-        refreshDepartmentFilter();
-        refreshTable();
+        
     }
 
     public void refreshDepartmentFilter() {

@@ -57,7 +57,7 @@ public class DepartmentPanel extends JPanel {
         // Event Listener
         addButton.addActionListener(e -> handleAddDepartment());
 
-        refreshTable();
+        
     }
 
     private void handleAddDepartment() {

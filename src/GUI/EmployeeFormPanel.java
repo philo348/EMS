@@ -168,7 +168,7 @@ public class EmployeeFormPanel extends JPanel {
         saveButton.addActionListener(e -> handleSaveEmployee());
         clearButton.addActionListener(e -> resetForm());
 
-        refreshDepartments();
+        
         updateVisibleSalaryFields();
     }
 
