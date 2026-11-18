@@ -7,8 +7,8 @@ public class PartTimeEmployee extends Employee {
     private double hourlyRate;
     private double hoursWorked;
 
-    public PartTimeEmployee(double hourlyRate, double hoursWorked, int id, String fullname, String department, int age, String position, EmployeeType employeeType) {
-        super(id, fullname, department, age, position, employeeType);
+    public PartTimeEmployee(double hourlyRate, double hoursWorked, int id, String fullname, String department, int age, String position) {
+        super(id, fullname, department, age, position, EmployeeType.PART_TIME);
         this.hourlyRate = validatehourlyRate(hourlyRate);
         this.hoursWorked = validatehoursWorked(hoursWorked);
     }

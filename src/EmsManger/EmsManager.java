@@ -8,13 +8,23 @@ public class EmsManager {
     private final List<Employee> employees;
     private final List<Department> departments;
     private final FileHandler fileHandler;
+    private final Authorise authService;
     
-    public EmsManager(FileHandler fileHandler) {
+    public EmsManager(FileHandler fileHandler,Authorise authService) {
         this.fileHandler = fileHandler;
         this.employees = new ArrayList<>();
         this.departments = new ArrayList<>();
+        this.authService = authService;
         loadInitialData();
     }
+    
+    private void requireLogin() {
+    if (!authService.isLoggedIn()) {
+        throw new SecurityException(
+            "You must be logged in to perform this operation."
+        );
+    }
+}
     
     private void loadInitialData() {
         List<Department> savedDepartments = fileHandler.loadDepartments();
@@ -40,6 +50,7 @@ public class EmsManager {
     }
     
     public void addDepartment(Department department) {
+        requireLogin();
         if (department == null) {
             throw new IllegalArgumentException("Department cannot be null.");
         }
@@ -58,6 +69,7 @@ public class EmsManager {
     }
     
     public Department findDepartmentByName(String name) {
+        requireLogin();
         if (name == null || name.trim().isEmpty()) {
             return null;
         }
@@ -69,9 +81,23 @@ public class EmsManager {
         return null;
     }
     
+    public List<Department> getAllDepartments() {
+        return new ArrayList<>(departments);
+    }
+
+    public List<String> getDepartmentNames() {
+        List<String> names = new ArrayList<>();
+        for (Department dept : departments) {
+            names.add(dept.getName());
+        }
+        names.sort(Comparator.naturalOrder());
+        return names;
+    }
+    
     //Employee
     
     public void addEmployee(Employee employee) {
+        requireLogin();
         if (employee == null) {
             throw new IllegalArgumentException("Employee cannot be null.");
         }
@@ -87,6 +113,7 @@ public class EmsManager {
     }
     
     public void updateEmployee(int originalId, Employee updatedEmployee) {
+        requireLogin();
         if (updatedEmployee == null) {
             throw new IllegalArgumentException("Updated employee cannot be null.");
         }
@@ -110,6 +137,7 @@ public class EmsManager {
     }
     
     public boolean deleteEmployee(int id) {
+        requireLogin();
         for (int i = 0; i < employees.size(); i++) {
             if (employees.get(i).getId() == id) {
                 employees.remove(i);
@@ -121,10 +149,12 @@ public class EmsManager {
     }
     
     public List<Employee> getAllEmployees() {
+        requireLogin();
         return new ArrayList<>(employees);
     }
     
     public Employee searchById(int id) {
+        requireLogin();
         for (Employee emp : employees) {
             if (emp.getId() == id) {
                 return emp;
@@ -134,6 +164,7 @@ public class EmsManager {
     }
     
     public List<Employee> searchByName(String keyword) {
+        requireLogin();
         if (keyword == null || keyword.trim().isEmpty()) {
             return new ArrayList<>(employees);
         }
@@ -148,6 +179,7 @@ public class EmsManager {
     }
     
     public List<Employee> filterByDepartment(String departmentName) {
+        requireLogin();
         if (departmentName == null || departmentName.trim().isEmpty()) {
             return new ArrayList<>(employees);
         }
@@ -162,6 +194,7 @@ public class EmsManager {
     }
     
     public double calculateTotalPayroll() {
+        requireLogin();
         double total = 0;
         for (Employee emp : employees) {
             total += emp.calculateMonthlySalary(); // Polymorphic call
