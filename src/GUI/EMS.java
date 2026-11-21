@@ -1,5 +1,5 @@
 package GUI;
-
+import com.formdev.flatlaf.FlatLightLaf;
 import EmsManger.Authorise;
 import EmsManger.EmsManager;
 import EmsManger.FileHandler; // Change back to service.FileHandler if it is in the service package
@@ -9,11 +9,7 @@ import javax.swing.UIManager;
 
 public class EMS {
     public static void main(String[] args) {
-        try {
-            UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
-        } catch (Exception ignored) {
-            // Fall back to default Swing look and feel
-        }
+        FlatLightLaf.setup();
 
         SwingUtilities.invokeLater(() -> {
             FileHandler fileHandler = new FileHandler();
