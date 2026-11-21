@@ -5,6 +5,7 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import EmsManger.Authorise;
 import EmsManger.EmsManager;
+import javax.swing.ImageIcon;
 
 public class MainFrame extends JFrame {
     public static final String LOGIN_CARD = "LOGIN";
@@ -27,7 +28,9 @@ public class MainFrame extends JFrame {
         setMinimumSize(new java.awt.Dimension(850, 550));
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null); // Center window on screen
-
+        ImageIcon image = new ImageIcon(getClass().getResource("/images/alexandria.png"));
+        setIconImage(image.getImage());
+        
         cardLayout = new CardLayout();
         containerPanel = new JPanel(cardLayout);
 
