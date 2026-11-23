@@ -101,7 +101,7 @@ public class DepartmentPanel extends JPanel {
                     "Success",
                     JOptionPane.INFORMATION_MESSAGE
             );
-        } catch (IllegalArgumentException ex) {
+        } catch (IllegalStateException | IllegalArgumentException ex) {
             JOptionPane.showMessageDialog(
                     this,
                     ex.getMessage(),
@@ -141,7 +141,7 @@ public class DepartmentPanel extends JPanel {
                         "Deleted",
                         JOptionPane.INFORMATION_MESSAGE
                 );
-            } catch (IllegalArgumentException ex) {
+            } catch (IllegalStateException | IllegalArgumentException ex) {
                 JOptionPane.showMessageDialog(
                         this,
                         ex.getMessage(),

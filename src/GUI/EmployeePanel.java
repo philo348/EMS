@@ -219,7 +219,7 @@ public class EmployeePanel extends JPanel {
             return;
         }
 
-        // Confirmation dialog required by Lab Section 5.5
+        // Confirmation 
         int confirm = JOptionPane.showConfirmDialog(
                 this,
                 "Are you sure you want to delete employee '" + selected.getFullname() + "' (ID: " + selected.getId() + ")?",
@@ -229,6 +229,7 @@ public class EmployeePanel extends JPanel {
         );
 
         if (confirm == JOptionPane.YES_OPTION) {
+            try{
             emsManager.deleteEmployee(selected.getId());
             dashboardPanel.refreshAllData();
             JOptionPane.showMessageDialog(
@@ -237,6 +238,14 @@ public class EmployeePanel extends JPanel {
                     "Deleted",
                     JOptionPane.INFORMATION_MESSAGE
             );
+            }catch(IllegalArgumentException | IllegalStateException ex){
+                        JOptionPane.showMessageDialog(
+                        this,
+                        ex.getMessage(),
+                        "Delete Failed",
+                        JOptionPane.ERROR_MESSAGE
+                    );
+            }
         }
     }
 }

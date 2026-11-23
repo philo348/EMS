@@ -317,7 +317,7 @@ public class EmployeeFormPanel extends JPanel {
             resetForm();
             dashboardPanel.switchToEmployeesTab();
 
-        } catch (IllegalArgumentException ex) {
+        } catch (IllegalStateException | IllegalArgumentException ex) {
             JOptionPane.showMessageDialog(
                     this,
                     ex.getMessage(),
