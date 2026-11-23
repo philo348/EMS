@@ -20,9 +20,7 @@ public class EmsManager {
     
     private void requireLogin() {
     if (!authService.isLoggedIn()) {
-        throw new SecurityException(
-            "You must be logged in to perform this operation."
-        );
+        throw new SecurityException("You must be logged in to perform this operation.");
     }
 }
     
@@ -147,6 +145,34 @@ public class EmsManager {
         }
         return false;
     }
+    
+    public boolean deleteDepartment(String departmentId){
+         Department target = null;
+         for (Department dept : departments) {
+             if (dept.getDepartmentId().equalsIgnoreCase(departmentId.trim())) {
+                 target = dept;
+                 break;
+             }
+         }
+
+         if (target == null) {
+             return false;
+         }
+
+         // Prevent deleting a department if employees are still assigned to it
+         for (Employee emp : employees) {
+             if (emp.getDepartment().equalsIgnoreCase(target.getName())) {
+                 throw new IllegalArgumentException(
+                     "Cannot delete department '" + target.getName() + "' because employees are assigned to it."
+                 );
+             }
+         }
+
+         departments.remove(target);
+         fileHandler.saveDepartments(departments);
+         return true;
+     }
+    
     
     public List<Employee> getAllEmployees() {
         requireLogin();

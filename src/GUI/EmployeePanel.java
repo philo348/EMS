@@ -59,7 +59,7 @@ public class EmployeePanel extends JPanel {
         employeeTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         add(new JScrollPane(employeeTable), BorderLayout.CENTER);
 
-        // Bottom Bar: Update, Delete, and Total Payroll (Lab Sections 5.4 & 5.5)
+        // Bottom Bar: Update, Delete, and Total Payroll
         JPanel bottomPanel = new JPanel(new BorderLayout());
 
         JPanel actionButtons = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 6));
@@ -75,7 +75,7 @@ public class EmployeePanel extends JPanel {
 
         add(bottomPanel, BorderLayout.SOUTH);
 
-        // Event Listeners (Lab Section 6.3)
+        // Event Listeners
         searchButton.addActionListener(e -> handleSearch());
         searchField.addActionListener(e -> handleSearch());
         departmentFilterCombo.addActionListener(e -> handleDepartmentFilter());

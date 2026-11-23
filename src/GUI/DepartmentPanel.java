@@ -53,9 +53,20 @@ public class DepartmentPanel extends JPanel {
         departmentTable = new JTable(tableModel);
         departmentTable.setRowHeight(24);
         add(new JScrollPane(departmentTable), BorderLayout.CENTER);
+        
+        //buttuns
+        
+        JPanel bottomPanel = new JPanel(new BorderLayout());
 
+        JPanel actionButtons = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 6));
+        JButton deleteButton = new JButton("Delete Selected");
+        actionButtons.add(deleteButton);
+        bottomPanel.add(actionButtons, BorderLayout.WEST);
+        add(bottomPanel, BorderLayout.SOUTH);
+        
         // Event Listener
         addButton.addActionListener(e -> handleAddDepartment());
+        deleteButton.addActionListener(e -> handleDeleteSelected());
 
         
     }
@@ -99,6 +110,57 @@ public class DepartmentPanel extends JPanel {
             );
         }
     }
+    
+    private void handleDeleteSelected(){
+        Department selected = getSelectedDepartment();
+        if (selected == null) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Please select a department from the table to delete.",
+                    "No Selection",
+                    JOptionPane.WARNING_MESSAGE
+            );
+            return;
+        }
+
+        int confirm = JOptionPane.showConfirmDialog(
+                this,
+                "Are you sure you want to delete department '" + selected.getName() + "' (ID: " + selected.getDepartmentId() + ")?",
+                "Confirm Delete",
+                JOptionPane.YES_NO_OPTION,
+                JOptionPane.WARNING_MESSAGE
+        );
+
+        if (confirm == JOptionPane.YES_OPTION) {
+            try {
+                emsManager.deleteDepartment(selected.getDepartmentId());
+                dashboardPanel.refreshAllData();
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Department deleted successfully.",
+                        "Deleted",
+                        JOptionPane.INFORMATION_MESSAGE
+                );
+            } catch (IllegalArgumentException ex) {
+                JOptionPane.showMessageDialog(
+                        this,
+                        ex.getMessage(),
+                        "Cannot Delete Department",
+                        JOptionPane.ERROR_MESSAGE
+                );
+            }
+        }
+    }
+
+    private Department getSelectedDepartment(){
+        int selectedRow = departmentTable.getSelectedRow();
+        if (selectedRow == -1) {
+            return null;
+        }
+        String deptName = tableModel.getValueAt(selectedRow, 1).toString();
+        return emsManager.findDepartmentByName(deptName);
+    }
+        
 
     public void refreshTable() {
         tableModel.setRowCount(0);
