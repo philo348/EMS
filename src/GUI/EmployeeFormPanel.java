@@ -1,4 +1,4 @@
-package gui;
+package GUI;
 
 import Employee.Employee;
 import Employee.EmployeeType;
@@ -103,7 +103,7 @@ public class EmployeeFormPanel extends JPanel {
         gbc.gridx = 1;
         formContainer.add(typeCombo, gbc);
 
-        // Row 6: Dynamic Salary Fields Panel (CardLayout swaps Full-Time vs Part-Time)
+        // Row 6: Dynamic Salary Fields Panel
         salaryCardLayout = new CardLayout();
         salaryFieldsPanel = new JPanel(salaryCardLayout);
         salaryFieldsPanel.setBorder(BorderFactory.createTitledBorder("Salary Details"));
@@ -249,6 +249,9 @@ public class EmployeeFormPanel extends JPanel {
 
             if (idText.isEmpty() || fullName.isEmpty() || ageText.isEmpty() || position.isEmpty() || selectedDept == null || selectedType == null) {
                 throw new IllegalArgumentException("All required fields must be completed.");
+            }
+            if (!fullName.matches("[a-zA-Z\\s]+")){
+                throw new IllegalArgumentException("Name must be all characters");
             }
 
             // 2. Parse numeric ID and Age (Lab Section 8 Rules 2 & 3)

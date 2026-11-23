@@ -1,4 +1,4 @@
-package gui;
+package GUI;
 
 import Employee.Employee;
 import java.awt.BorderLayout;

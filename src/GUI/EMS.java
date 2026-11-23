@@ -2,8 +2,7 @@ package GUI;
 import com.formdev.flatlaf.FlatLightLaf;
 import EmsManger.Authorise;
 import EmsManger.EmsManager;
-import EmsManger.FileHandler; // Change back to service.FileHandler if it is in the service package
-import gui.MainFrame;
+import EmsManger.FileHandler; 
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 

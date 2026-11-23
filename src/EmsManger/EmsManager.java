@@ -147,6 +147,7 @@ public class EmsManager {
     }
     
     public boolean deleteDepartment(String departmentId){
+         requireLogin();
          Department target = null;
          for (Department dept : departments) {
              if (dept.getDepartmentId().equalsIgnoreCase(departmentId.trim())) {
