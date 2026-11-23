@@ -16,14 +16,14 @@ public class PartTimeEmployee extends Employee {
     // validate helpers-------------------------
     
     private double validatehourlyRate(double hourlyRate){
-        if ( hourlyRate< 0) {
+        if (!Double.isFinite(hourlyRate) || hourlyRate < 0 ) {
             throw new IllegalArgumentException("Basic salary cannot be negative.");
         }
         return hourlyRate;
     }
     
     private double validatehoursWorked(double hoursWorked){
-        if (hoursWorked < 0) {
+        if (!Double.isFinite(hoursWorked) || hoursWorked < 0) {
             throw new IllegalArgumentException("bonus cannot be negative.");
         }
         return hoursWorked;

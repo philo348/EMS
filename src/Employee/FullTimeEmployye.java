@@ -16,14 +16,14 @@ public class FullTimeEmployye extends Employee {
     // validate helpers-----------------------------------
     
     private double validateBasicSalary(double basicSalary){
-        if (basicSalary < 0) {
+        if (!Double.isFinite(basicSalary) || basicSalary < 0) {
             throw new IllegalArgumentException("Basic salary cannot be negative.");
         }
         return basicSalary;
     }
     
     private double validateBonus(double bonus){
-        if (bonus < 0) {
+        if (!Double.isFinite(bonus) || bonus < 0) {
             throw new IllegalArgumentException("bonus cannot be negative.");
         }
         return bonus;
